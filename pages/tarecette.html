@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Propose ta recette - Délices Maison</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fffaf5;
+      color: #333;
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+      line-height: 1.6;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.5rem;
+      text-align: center;
+      color: #ff6f61;
+      margin-bottom: 30px;
+    }
+
+    form {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+      color: #444;
+      font-size: 1rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #ff6f61;
+      box-shadow: 0 0 0 3px rgba(255,111,97,0.15);
+      outline: none;
+    }
+
+    textarea { min-height: 140px; }
+
+    button[type="submit"] {
+      background: linear-gradient(135deg, #ff6f61, #ff9478);
+      color: white;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.3s ease;
+      align-self: flex-start;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #e35549, #ff7a66);
+    }
+
+    .note {
+      font-size: 0.9rem;
+      color: #777;
+      margin-top: -10px;
+    }
+
+    a.back-link {
+      display: inline-block;
+      margin-top: 40px;
+      text-decoration: none;
+      color: #ff6f61;
+      font-weight: bold;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+    }
+
+    a.back-link:hover {
+      text-decoration: underline;
+      color: #e35549;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      padding-top: 20px;
+      color: #999;
+      font-size: 0.9rem;
+      border-top: 1px solid #e0d0c7;
+    }
+
+    @media (max-width: 600px) {
+      form { padding: 25px 20px; }
+      h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Propose ta recette</h1>
+
+  <form action="https://formspree.io/f/meorrjlz" method="POST">
+    <div>
+      <label for="titre">Nom de la recette</label>
+      <input type="text" id="titre" name="titre" required placeholder="Ex: Gâteau moelleux au citron" />
+    </div>
+
+    <div>
+      <label for="ingredients">Ingrédients</label>
+      <textarea id="ingredients" name="ingredients" required placeholder="Liste les ingrédients, un par ligne ex :&#10;- 180g de sucre"></textarea>
+    </div>
+
+    <div>
+      <label for="preparation">Préparation</label>
+      <textarea id="preparation" name="preparation" required placeholder="Explique les étapes de la recette"></textarea>
+    </div>
+
+    <div>
+      <label for="email">Ton email (facultatif)</label>
+      <input type="email" id="email" name="email" placeholder="exemple@gmail.com" />
+    </div>
+
+    <input type="hidden" name="_subject" value="Nouvelle recette depuis Délices Maison">
+
+    <button type="submit">📤 Envoyer la recette</button>
+    <p class="note">Ta recette sera vérifiée avant d'être publiée.</p>
+  </form>
+
+  <a href="../index.html" class="back-link">← Retour aux recettes</a>
+
+  <footer>
+    © 2026 Délices Maison. Tous droits réservés.
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Délices Maison - Recettes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #fffaf5 0%, #ffe8d6 100%);
+      color: #333;
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    header {
+      position: relative;
+      background: linear-gradient(135deg, #ff6f61, #ff9478);
+      color: white;
+      padding: 2.5rem 1rem 2rem;
+      border-radius: 20px;
+      margin-bottom: 40px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -30px;
+      left: -30px;
+      width: 160%;
+      height: 160%;
+      background: url('https://www.transparenttextures.com/patterns/white-wall.png');
+      opacity: 0.05;
+      transform: rotate(-10deg);
+    }
+
+    header h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3rem;
+      margin-bottom: 0.3rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      font-weight: 300;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-titles {
+      display: flex;
+      justify-content: center;
+      gap: 80px;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-titles h2 {
+      font-size: 2rem;
+      color: #ff6f61;
+      position: relative;
+      cursor: default;
+    }
+
+    .section-titles h2::after {
+      content: '';
+      width: 60px;
+      height: 3px;
+      background-color: #ff6f61;
+      display: block;
+      margin: 0.5rem auto 1.2rem;
+      border-radius: 2px;
+    }
+
+    .section-titles h2.clickable {
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .section-titles h2.clickable:hover {
+      color: #ff9478;
+    }
+
+    .recipes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    a.recipe-card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      opacity: 0;
+      animation: fadeInUp 0.5s ease forwards;
+    }
+
+    a.recipe-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+
+    a.recipe-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-bottom: 4px solid #ff6f61;
+      transition: filter 0.3s ease;
+    }
+
+    a.recipe-card:hover img {
+      filter: brightness(0.85);
+    }
+
+    .recipe-content {
+      padding: 1.4rem 1.6rem 2.5rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .recipe-content h3 {
+      color: #ff6f61;
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+
+    .recipe-content p {
+      color: #555;
+      font-size: 1rem;
+      line-height: 1.5;
+      flex-grow: 1;
+    }
+
+    .view-btn {
+      position: absolute;
+      bottom: 1rem;
+      right: 1.5rem;
+      background-color: #ff6f61;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    a.recipe-card:hover .view-btn {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      padding: 20px 0;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #ff6f61;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    footer::before {
+      content: "🍴";
+      display: block;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    @keyframes fadeInUp {
+      0% {opacity: 0; transform: translateY(20px);}
+      100% {opacity: 1; transform: translateY(0);}
+    }
+
+    @media (max-width: 600px) {
+      .section-titles {
+        flex-direction: column;
+        gap: 16px;
+      }
+      a.recipe-card img {
+        height: 160px;
+      }
+      .recipe-content h3 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Délices Maison</h1>
+    <p>Des recettes simples, savoureuses et faites avec amour</p>
+  </header>
+
+  <section>
+    <div class="section-titles">
+      <h2>Recettes</h2>
+      <h2 class="clickable" id="submitRecipe">Ta recette</h2>
+    </div>
+    <div id="recipes" class="recipes-grid"></div>
+  </section>
+
+  <footer>
+    © 2026 Délices Maison. Tous droits réservés. | 
+    <a href="./pages/contact.html">Contact</a>
+  </footer>
+
+  <script>
+    const recipes = [
+      {
+        id: 1,
+        title: "Tarte aux pommes",
+        description: "Une tarte maison croustillante avec des pommes caramélisées.",
+        image: "./handlers/images/tarteaupomme.jpg",
+        url: "./pages/tartepommes.html"
+      },
+      {
+        id: 2,
+        title: "Pâtes à la carbonara",
+        description: "Des pâtes crémeuses au lard, un vrai régal italien.",
+        image: "./handlers/images/Carbonara.jpg",
+        url: "./pages/patecarbo.html"
+      },
+      {
+        id: 3,
+        title: "Gâteau au chocolat fondant",
+        description: "Un fondant intense au chocolat noir, facile et rapide.",
+        image: "./handlers/images/GâteauChocolat.jpg",
+        url: "./pages/fondantchoco.html"
+      },
+      {
+        id: 4,
+        title: "Pâtes à la Bolognaise",
+        description: "Un classique mijoté aux tomates et viande hachée.",
+        image: "./handlers/images/bolognaise.jpg",
+        url: "./pages/patebolo.html"
+      },
+      {
+        id: 5,
+        title: "Crêpes",
+        description: "Des crêpes moelleuses et dorées à savourer sucrées ou salées.",
+        image: "./handlers/images/crepes.jpg",
+        url: "./pages/crepes.html"
+      }
+    ];
+
+    const recipesContainer = document.getElementById('recipes');
+    const submitRecipe = document.getElementById('submitRecipe');
+
+    function displayRecipes() {
+      recipesContainer.innerHTML = '';
+
+      recipes.forEach((recipe, index) => {
+        const card = document.createElement('a');
+        card.className = 'recipe-card';
+        card.href = recipe.url;
+        card.setAttribute('role', 'button');
+        card.style.animationDelay = `${index * 0.1}s`;
+
+        card.innerHTML = `
+          <img src="${recipe.image}" alt="${recipe.title}" />
+          <div class="recipe-content">
+            <h3>${recipe.title}</h3>
+            <p>${recipe.description}</p>
+            <span class="view-btn">Voir la recette</span>
+          </div>
+        `;
+
+        recipesContainer.appendChild(card);
+      });
+    }
+
+    displayRecipes();
+
+    submitRecipe.addEventListener('click', () => {
+      window.location.href = './pages/tarecette.html';
+    });
+  </script>
+
+</body>
+</html>

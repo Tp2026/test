@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pâtes à la Bolognaise - Délices Maison</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:#fffaf5; color:#333;
+    padding:20px; max-width:800px; margin:auto; line-height:1.6;
+  }
+  header {
+    text-align:center; margin-bottom:30px;
+  }
+  header h1 {
+    color:#ff6f61; font-size:2.5rem; margin-bottom:10px;
+  }
+  .recipe-image {
+    width:100%; max-height:400px; object-fit:cover;
+    border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    margin-bottom:25px;
+  }
+  .info {
+    display:flex; flex-wrap:wrap; justify-content:space-between;
+    background:#ffe5e0; padding:15px 20px; border-radius:8px;
+    margin-bottom:40px; align-items:center;
+  }
+  .info > div {
+    margin:10px 0; flex:1 1 45%;
+  }
+  h2 {
+    color:#ff6f61; font-size:1.8rem; margin:40px 0 10px;
+    position:relative;
+  }
+  h2::after {
+    content:''; display:block; width:60px; height:3px;
+    background:#ff6f61; margin-top:8px; border-radius:2px;
+  }
+  ul, ol {
+    margin-left:20px; margin-bottom:30px;
+  }
+  hr.separator {
+    border:none; height:1px;
+    background:linear-gradient(to right, #ff6f61, transparent);
+    margin:40px 0;
+  }
+  a.back-link {
+    display:inline-block; margin-top:40px; text-decoration:none;
+    color:#ff6f61; font-weight:bold; font-size:1rem;
+    transition:color 0.3s ease;
+  }
+  a.back-link:hover {
+    text-decoration:underline; color:#e35549;
+  }
+  footer {
+    text-align:center; margin-top:60px; padding-top:20px;
+    color:#999; font-size:0.9rem; border-top:1px solid #e0d0c7;
+  }
+
+  /* Portion control compact */
+  .portion-control {
+    display:flex; align-items:center; gap:8px;
+    font-weight:600; font-size:1.1rem; color:#ff6f61;
+    max-width:160px;
+  }
+  .portion-control input[type="range"] {
+    -webkit-appearance:none; width:120px; height:6px;
+    background:#ffd6d0; border-radius:4px; cursor:pointer;
+    transition:background 0.3s ease;
+  }
+  .portion-control input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance:none; appearance:none;
+    width:18px; height:18px; background:#ff6f61;
+    cursor:pointer; border-radius:50%; border:2px solid #fff;
+    box-shadow:0 0 5px rgba(255,111,97,0.7);
+    transition:background 0.3s ease; margin-top:-6px;
+  }
+  .portion-control input[type="range"]:hover::-webkit-slider-thumb {
+    background:#e35549;
+  }
+  /* Firefox */
+  .portion-control input[type="range"]::-moz-range-thumb {
+    width:18px; height:18px; background:#ff6f61;
+    cursor:pointer; border-radius:50%; border:2px solid #fff;
+    box-shadow:0 0 5px rgba(255,111,97,0.7);
+    transition:background 0.3s ease;
+  }
+  .portion-control input[type="range"]:hover::-moz-range-thumb {
+    background:#e35549;
+  }
+  .portion-value {
+    min-width:24px; text-align:center; user-select:none;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Pâtes à la Bolognaise</h1>
+  <p>Un plat familial et réconfortant à base de viande et tomates mijotées</p>
+</header>
+
+<img class="recipe-image" src="../handlers/images/bolognaise.jpg" alt="Pâtes à la bolognaise">
+
+<div class="info">
+  <div><strong>Préparation :</strong> 15 min</div>
+  <div><strong>Cuisson :</strong> 45 min</div>
+  <div><strong>Temps total :</strong> 1h</div>
+  <div style="display:flex; align-items:center; gap:8px;">
+    <strong>Portions :</strong>
+    <div class="portion-control" aria-label="Sélecteur du nombre de portions">
+      <input type="range" id="portion-range" min="1" max="10" value="4" step="1" aria-valuemin="1" aria-valuemax="10" aria-valuenow="4" aria-label="Nombre de portions" />
+      <span class="portion-value" id="portion-value">4</span>
+    </div>
+  </div>
+</div>
+
+<hr class="separator">
+
+<section>
+  <h2>Ingrédients</h2>
+  <ul id="ingredients-list">
+    <li><span data-qty="400" data-type="poids">400</span> g de spaghetti</li>
+    <li><span data-qty="350" data-type="poids">350</span> g de viande hachée</li>
+    <li><span data-qty="1" data-type="unité">1</span> oignon</li>
+    <li><span data-qty="2" data-type="unité">2</span> gousses d'ail</li>
+    <li><span data-qty="400" data-type="poids">400</span> g de pulpe de tomates</li>
+    <li><span data-qty="2" data-type="cuillère">2</span> cuillères à soupe de concentré</li>
+    <li><span data-qty="1" data-type="unité">1</span> carotte</li>
+  </ul>    
+</section>
+
+<hr class="separator">
+
+<section>
+  <h2>Préparation</h2>
+  <ol>
+    <li>Faites chauffer un filet d'huile dans une casserole. Faites-y revenir l'oignon émincé, l'ail haché, la carotte et le céleri coupés en petits dés pendant 5 minutes.</li>
+    <li>Ajoutez la viande hachée et faites-la dorer en l'émiettant bien avec une cuillère.</li>
+    <li>Incorporez le concentré de tomates, puis la pulpe de tomates. Ajoutez les herbes, du sel et du poivre.</li>
+    <li>Laissez mijoter à feu doux 30 à 40 minutes, à couvert, en remuant de temps en temps.</li>
+    <li>Pendant ce temps, faites cuire les pâtes selon les instructions du paquet.</li>
+    <li>Égouttez les pâtes et servez-les nappées de sauce bolognaise.</li>
+    <li>Ajoutez du parmesan râpé si désiré. Bon appétit !</li>
+  </ol>
+</section>
+
+<a href="../index.html" class="back-link">← Retour aux recettes</a>
+
+<footer>
+  © 2026 Délices Maison. Tous droits réservés.
+</footer>
+
+<script>
+  const basePortions = 4;
+  const portionRange = document.getElementById('portion-range');
+  const portionValue = document.getElementById('portion-value');
+
+  function updateIngredients(portions) {
+    document.querySelectorAll("#ingredients-list span[data-qty]").forEach(span => {
+      const baseQty = parseFloat(span.dataset.qty);
+      const type = span.dataset.type || "poids";
+      let calc = (baseQty / basePortions) * portions;
+      let displayQty;
+      switch(type) {
+        case "unité":
+          displayQty = Math.max(1, Math.round(calc));
+          break;
+        case "cuillère":
+          displayQty = (calc % 1 === 0) ? calc : calc.toFixed(1).replace('.', ',');
+          break;
+        default:
+          displayQty = (calc >= 100) ? Math.round(calc) : ((calc %1 ===0) ? calc : calc.toFixed(1).replace('.', ','));
+      }
+      span.textContent = displayQty;
+    });
+  }
+
+  function updateUI(value) {
+    portionValue.textContent = value;
+    portionRange.setAttribute('aria-valuenow', value);
+    updateIngredients(value);
+  }
+
+  updateUI(parseInt(portionRange.value));
+
+  portionRange.addEventListener('input', () => {
+    updateUI(parseInt(portionRange.value));
+  });
+</script>
+
+</body>
+</html>
